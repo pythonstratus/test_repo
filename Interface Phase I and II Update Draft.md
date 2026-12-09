@@ -124,3 +124,34 @@ Settle these seven points before the update goes to Jaya. The first two change w
 - [ ] **PREDES limits.** The ICD gives no maxItems or field lengths for PREDES, and the 5,000-item chunking covers only ITMATT and ITMREFRSP. Confirm CBP's limits.
 - [ ] **Referral intake.** The ICD covers USPS responses to CBP item referrals but not how USPS receives the referrals, possibly through the Kafka Inbound or Disposition jobs. Confirm the channel.
 - [ ] **Correction key.** PATCH /itmatt/update overwrites "based on CBP ID." Confirm whether that is the item's S10 ID plus date or an identifier CBP assigns.
+
+
+Hi Jaya and Sundar,
+
+I didn't have edit permission on the shared Phase III Requirements document, so I made the updates in a local copy, which is attached. Please review the changes below and send me your feedback before I merge them into the main document.
+
+Phase I (Section 3), updated
+- Corrected the Purpose wording. Payloads are JSON only; YAML is just the format of the OpenAPI specification. The old text said "API JSON/YAML file format."
+- Fixed the "IATMATT" typo and cited ICD v2.1 (December 2, 2026; API v1.7.0) as the governing interface document.
+- Added an "As implemented" subsection:
+  - Interface: CBPMAN (Spring Boot/Java) sends to the CBP ACE External API through POST /itmatt, using OAuth 2.0 client credentials.
+  - Schedule and limits: runs every 5 minutes, sends at most 5,000 items per request and splits larger batches.
+  - Uniqueness: each item is identified by its ID plus date.
+  - Error handling: retry, self-heal and audit behavior, plus the API response codes.
+
+Phase II, new section (scope to confirm)
+- PREDES (UPU M41-7): POST /predes every 5 minutes. It sends pre-advice of despatch, linking receptacles and customs barcodes to the S10 numbers in ITMATT.
+- Item Referral Response (UPU M54-2): POST /item-ref-resp every 10 minutes. USPS answers CBP INC/ASC referrals with R10 (Export Cancelled) or R40 (ITMATT updated and re-sent).
+- ITMATT corrections: PATCH /itmatt/update overwrites an earlier transmission. CBP rejects the correction if the tariff has already been paid.
+- Supporting jobs: Kafka Inbound, Outbound, Disposition and Tariff, plus monitoring. These are listed but not yet assigned to a phase.
+- The go-live date and test results are placeholders for now.
+
+Appendix B
+- Added the full ITMATT OpenAPI YAML. It runs to about [X] pages. If that's too long, I can keep a one-page endpoint summary in the appendix and attach the .yaml file separately.
+
+Questions for you
+1. Phase II scope: do PREDES, Item Referral Response, PATCH corrections and the Kafka jobs all belong to Phase II? What is the go-live date?
+2. YAML version: my YAML file is v1.6.0 (May 2025). It uses the api.usps.com server, API-key authentication and the /tariffs path. The ICD is v1.7.0 and uses the CBP base URL, OAuth 2.0 and /itmatt. Is there a v1.7.0 YAML I should use instead?
+3. Appendix B: is it OK to keep the full YAML, or would you prefer the summary plus an attached file?
+
+Thanks,
