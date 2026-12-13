@@ -150,3 +150,36 @@ Do the same in the other four query pages, domestic and intl.
 
 If the column is still empty after this, the API isn't returning `tinFileSource`, and the fix is in the
 backend SQL and DTO (see the open questions).
+
+
+
+
+EN-1861 – Update
+
+Root cause
+- Case Assignment CSV exports used raw API values instead of the Views export rules.
+- formatIndicatorFATCA switched on the untrimmed raw value, so numeric 0 or a padded "0 " fell through and displayed "0" (screen and CSV).
+- Group Summary export only formatted Assignment #.
+- Query screens had no display formatting for TIN File Source, and the domestic pages were missing the FATCA / Assignment # cell formatting.
+
+Changes (entity-ui)
+- src/utils/caseAssignmentCsv.ts: shared CSV formatters for all Case Assignment screens
+  - Assignment # / PROID → xxxx-xxxx
+  - Amounts → decimals (no $)
+  - Dates → MM/DD/YYYY, no 1900 dates
+  - FATCA → blank when no value
+  - TIN File Source → label
+  - TIN and Zip (5-digit) formatted
+  - Descriptive, timestamped file names per screen (e.g. million_dollar_cases_2026-12-12_..., pending_cases_intl_...)
+  - New buildCsvFormatters() applies the rules by field name, so custom Group Summary layout columns are covered
+- src/utils/tableUtils.ts: formatIndicatorFATCA now trims and normalizes before matching; blank for null / "" / 0
+- Query report pages (domestic + intl): on-screen cells use the same formatters as the CSV, so screen and export match
+- Pending Case (domestic + intl): export uses the shared formatters and file name
+
+Tested
+- Million Dollar (domestic): FATCA blank, Assignment # shows xxxx-xxxx on screen; CSV export formatted correctly
+
+To verify
+- Priority 99, HINF, Egregious 941, High Priority (domestic + intl)
+- Hold/Skip and Group Summary exports
+- TIN File Source populated (if blank, the API may not return it; backend SQL/DTO change would be needed)
