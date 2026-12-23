@@ -45,3 +45,25 @@ Appendix D. Concept of Operations
 ```
 
 Two facts still need confirming: that September 22 was Phase I, and that ITMATT to ATS will stop, since the ConOps text says it continues.
+
+
+```
+Hi Jaya,
+
+Vlad left comments on the ACE Phase III Requirements document, and I've updated it to address them. Could you please review the attached copy (saved with _SS) and let me know if you approve, or if you'd like anything changed, before I send it to him?
+
+What I changed:
+
+1. Executive Summary (Section 1): Rewritten to summarize this document. Vlad noted that the earlier text came from the Concept of Operations.
+2. Concept of Operations: Moved the earlier text to a new Appendix D.
+3. Background (Section 2): Added the regulatory context and a summary of Phases I, II, and III. The illustrations are unchanged.
+4. Section 5: Removed the repeated "5. Scope" heading and renamed the section "Phase III – Purpose, Objectives, and Scope." Sections 5.1 and 5.2 are unchanged.
+
+Two points I'd like your help confirming:
+
+- ITMATT to ATS: Section 5.1 says this transmission will stop in Phase III, but the Concept of Operations says it continues. The new summary and Background follow Section 5.1.
+- Phase I date: I listed it as September 22, 2026, when USPS began sending mail data to ACE. Is that correct?
+
+Thank you,
+
+```
