@@ -80,3 +80,11 @@ list.sort(CaseAssignmentQuery.LEGACY_ORDER);
 
 ## 6. After deploy
 Hit /refresh-views-cache (results are cached). No UI change.
+
+## Corrections after review (Dec 24, 4:05 PM)
+- LEGACY_ORDER, alphaSuffix, tinNumber must live in **CaseAssignmentQuery.java** (model), not CaseAssignmentService; `CaseAssignmentQuery::alphaSuffix` / `CaseAssignmentQuery.LEGACY_ORDER` only compile there. In the helpers `q` is just the parameter name.
+- AssnQueryService has its OWN RowMapper `queryUICaseAssignments(String sqlFile)` (~L42). Add there:
+```java
+ca.setModelRank(rs.getBigDecimal("model_rank"));
+ca.setPriority(rs.getObject("rank", Integer.class));   // QueryUI SQLs select ct2.rank; mapper never set priority
+```
